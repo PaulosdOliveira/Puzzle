@@ -1,0 +1,39 @@
+[
+    {
+        "url": "fases/another/img/another0.webp",
+        "Posicao": 0
+    },
+    {
+        "url": "fases/another/img/another1.webp",
+        "Posicao": 1
+    },
+    {
+        "url": "fases/another/img/another2.webp",
+        "Posicao": 2
+    },
+    {
+        "url": "fases/another/img/another3.webp",
+        "Posicao": 3
+    },
+    {
+        "url": "fases/another/img/another4.webp",
+        "Posicao": 4
+    },
+    {
+        "url": "fases/another/img/another5.webp",
+        "Posicao": 5
+    },
+    {
+        "url": "fases/another/img/another6.webp",
+        "Posicao": 6
+    },
+    {
+        "url": "fases/another/img/another7.webp",
+        "Posicao": 7
+    },
+
+    {
+        "url": "gray",
+        "Posicao": 8
+    }
+]
