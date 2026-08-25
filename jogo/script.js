@@ -36,11 +36,9 @@ function embaralharLista(lista) {
 function ehResolutivel(lista) {
     let inversoes = 0;
 
-    const apenasPecas = lista.map(item => item.Posicao);
-
-    for (let i = 0; i < apenasPecas.length; i++) {
-        for (let j = i + 1; j < apenasPecas.length; j++) {
-            if (apenasPecas[i] > apenasPecas[j]) inversoes += 1;
+    for (let i = 0; i < lista.length; i++) {
+        for (let j = i + 1; j < lista.length; j++) {
+            if (lista[i].Posicao > lista[j].Posicao) inversoes += 1;
         }
     }
     return inversoes % 2 == 0;
