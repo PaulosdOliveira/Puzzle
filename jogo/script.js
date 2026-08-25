@@ -9,24 +9,16 @@ const nivel = params.get("nivel");
 
 
 function load() {
-    document.getElementById("pesca").style = `background-image: url(/fases/${nivel}/img/pesca.jpg);`;
-    ficha = fetch(`/fases/${nivel}/ficha.json`)
-        .then(result => result.json())
-        .then(data => {
+    document.getElementById("pesca").style = `background-image: url(fases/${nivel}/img/pesca.jpg);`;
+    console.log("ANtes")
+    ficha = fetch(`fases/${nivel}/ficha.json`)
+    .then(result => result.json())
+    .then(data => {
             console.log(data);
             ficha = data.filter(item => item.url != "gray");
             ficha.sort(() => Math.random() - 0.5);
             while (!ehResolutivel(ficha)) ficha.sort(() => Math.random() - 0.5);
             ficha.push(data[data.length - 1]);
-
-            /* Era usado para devolver o cursor à ultima posição depois de embaralhar
-            ficha.forEach((item, index) => {
-                 if (item.url == "gray" && index != ficha.length - 1) {
-                     const gray = ficha[index];
-                     ficha[index] = ficha[ficha.length - 1];
-                     ficha[ficha.length - 1] = gray;
-                 }
-             });*/
             document.getElementById("puzzle").style = `grid-template-columns: repeat(${Math.sqrt(ficha.length)}, 1fr);`;
             renderQuadros(ficha);
         });
