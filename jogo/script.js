@@ -65,6 +65,7 @@ function renderQuadros(ficha) {
 
 /// EVENTO DISPARADO AO CLICAR EM UMA TECLA
 document.addEventListener("keydown", (event) => {
+    event.preventDefault();
     const key = event.key;/// Tecla precionada
     //if (key !== "ArrowUp" || key !== "ArrowDown" || key !== "ArrowLeft" || key !=- "ArrowRight") return;
     const anterior = document.getElementById(cursor);
