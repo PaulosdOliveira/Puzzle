@@ -12,8 +12,8 @@ function load() {
     document.getElementById("pesca").style = `background-image: url(fases/${nivel}/img/pesca.jpg);`;
     console.log("ANtes")
     ficha = fetch(`fases/${nivel}/ficha.json`)
-    .then(result => result.json())
-    .then(data => {
+        .then(result => result.json())
+        .then(data => {
             console.log(data);
             ficha = data.filter(item => item.url != "gray");
             ficha.sort(() => Math.random() - 0.5);
@@ -45,11 +45,17 @@ function ehResolutivel(lista) {
 }
 
 function renderQuadros(ficha) {
+    // Dimensão das peças do quebra cebeça
+    const dimensaoPeca = ficha.length < 26 ? 90 : 70;
     const section = document.getElementById("puzzle");
     section.innerHTML = ``;
     ficha.forEach((element, index) => {
         const div = document.createElement("div");
-        div.style = ` ${element.url == "gray" ? `background-color: ${element.url}` : `background-image: url(${element.url})`}`;
+        div.style = `
+         ${element.url == "gray" ? `background-color: ${element.url}` : `background-image: url(${element.url})`};
+           width: ${dimensaoPeca + "px"};
+           height: ${dimensaoPeca + "px"}
+        `;
         div.classList.add("place");
         div.accessKey = index;
         div.id = ficha.length - 1 - index;
